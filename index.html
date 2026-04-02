@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Plan del Viernes</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:flex-start;
+background:linear-gradient(135deg,#ffd6e7,#ffe9a8);
+font-family:Arial;
+overflow:hidden;
+}
+
+.container{
+text-align:center;
+margin-top:70px;
+}
+
+h1{
+font-size:30px;
+margin-bottom:35px;
+padding:0 15px;
+}
+
+button{
+font-size:24px;
+padding:18px 35px;
+border:none;
+border-radius:14px;
+cursor:pointer;
+margin:10px;
+}
+
+#si{background:#4CAF50;color:white;}
+#no{background:#ff4d4d;color:white;position:fixed;}
+
+#kart{background:#2196F3;color:white;}
+#cafe{background:#8B4513;color:white;}
+
+.emoji{
+position:fixed;
+bottom:-70px;
+font-size:45px;
+animation:subir 5s linear forwards;
+}
+
+@keyframes subir{
+from{transform:translateY(0);}
+to{transform:translateY(-120vh);}
+}
+
+.kart{
+position:fixed;
+font-size:90px;
+bottom:40%;
+left:-120px;
+animation:kartMove 2s linear forwards;
+}
+
+@keyframes kartMove{
+from{left:-120px;}
+to{left:120vw;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="contenido">
+
+<h1>STEFY PLAN PAL VIERNES NO FALTES!!!</h1>
+
+<button id="si" onclick="segunda()">SI</button>
+<button id="no">NO</button>
+
+</div>
+
+<script>
+
+const botonNo=document.getElementById("no");
+
+function moverNo(){
+
+const ancho=botonNo.offsetWidth;
+const alto=botonNo.offsetHeight;
+
+const x=Math.random()*(window.innerWidth-ancho);
+const y=Math.random()*(window.innerHeight-alto);
+
+botonNo.style.left=x+"px";
+botonNo.style.top=y+"px";
+}
+
+botonNo.addEventListener("mouseover",moverNo);
+botonNo.addEventListener("touchstart",moverNo);
+
+
+
+function segunda(){
+
+document.getElementById("contenido").innerHTML=`
+<h1>¿QUE PLAN PREFIERES?</h1>
+
+<div style="display:flex;flex-direction:column;align-items:center;">
+<button id="kart">GO KARTS 🏎️</button>
+<button id="cafe">CAFESITO ☕</button>
+</div>
+`;
+
+const cafe=document.getElementById("cafe");
+const kart=document.getElementById("kart");
+
+kart.onclick=animacionFinal;
+
+function moverCafe(){
+
+const ancho=cafe.offsetWidth;
+const alto=cafe.offsetHeight;
+
+const x=Math.random()*(window.innerWidth-ancho);
+const y=Math.random()*(window.innerHeight-alto);
+
+cafe.style.position="fixed";
+cafe.style.left=x+"px";
+cafe.style.top=y+"px";
+}
+
+cafe.addEventListener("mouseover",moverCafe);
+cafe.addEventListener("touchstart",moverCafe);
+
+}
+
+
+
+function animacionFinal(){
+
+document.body.innerHTML="";
+
+const kart=document.createElement("div");
+kart.className="kart";
+kart.innerHTML="🏎️";
+document.body.appendChild(kart);
+
+setTimeout(()=>{
+
+document.body.innerHTML=`
+<h1 style="font-size:38px;text-align:center;margin-top:35vh;">
+BUENO YA QUE INSISTES 😏<br>
+VAMOS A LOS GO KARTS!! 🏎️💨
+</h1>
+`;
+
+setInterval(crearCelebracion,200);
+
+},2000);
+
+}
+
+
+
+function crearCelebracion(){
+
+const item=document.createElement("div");
+item.className="emoji";
+
+const emojis=["🎈","🎉","🎊","✨"];
+
+item.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+item.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(item);
+
+setTimeout(()=>item.remove(),5000);
+
+}
+
+</script>
+
+</body>
+</html>
